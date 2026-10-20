@@ -12,7 +12,7 @@ async function fetchProducts() {
 
         // Перевіряємо чи статус відповіді ОК (200-299)
         if (!response.ok) {
-        throw new Error(`HTTP помилка: ${response.status}`);
+        throw new Error(`HTTP error: ${response.status}`);
         }
 
         // Розпаковуємо тіло відповіді з JSON у звичайний масив JavaScript
@@ -25,12 +25,27 @@ async function fetchProducts() {
     } 
 
     catch (error) {
-        console.error("Помилка завантаження товарів:", error.message);
+        console.error("Error loading products:", error.message);
         // Прокидаємо помилку далі, щоб спінер зник і користувач побачив "Помилка мережі"
         throw error;
     }
 }
 
+function renderProducts(products) {
+    if (products.length === 0) {
+        productsContainer.innerHTML = `<p>Nothing found <p>`
+        return;
+    }
+    productsContainer.innerHTML = products.map((product) => `
+        <article class="product-card" draggable="true" data-id="${product.id}">
+            <img src="${product.image}" alt="${product.title}" draggable="false">
+            <h3>${product.title}</h3>
+            <p class="author"> Category: ${product.category}</p>
+            <p class="price"> $${product.price.toFixed(2)}</p>
+            <button class="btn btn-buy" data-id="${product.id}"> Buy </button>
+        </article>
+    `).join("");
+}
 
 async function initShop(){
     const loader = document.getElementById("loader");
@@ -45,25 +60,11 @@ async function initShop(){
         globalStoreProducts = data; //записуємо дані в глобальну змінну
         //спінер хоавається, якщо відповідь від сервера позитивна
         loader.classList.add("hidden");
-            //картки товарів
-        const htmlString = data
-        .map((product) => {
-            return `
-            <article class="product-card" draggable="true" data-id="${product.id}">
-                <img src="${product.image}" alt="${product.title}" draggable="false">
-                <h3>${product.title}</h3>
-                <p class="author"> Категорія: ${product.category}</p>
-                <p class="price"> $${product.price.toFixed(2)}</p>
-                <button class="btn btn-buy" data-id="${product.id}"> Купити </button>
-            </article>
-            `;
-        }).join("");
-
-        productsContainer.innerHTML = htmlString;
+        renderProducts(data);
     } catch (error){
         //якщо сталася помилка сервера, реджект
         loader.classList.add("hidden");
-        productsContainer.innerHTML = `<p class="error">Помилка: ${error.message}</p>`;
+        productsContainer.innerHTML = `<p class="error">Error: ${error.message}</p>`;
     }
 }
 
@@ -103,7 +104,7 @@ favoritesZone.addEventListener('drop', (event) => {
   const productId = event.dataTransfer.getData('text/plain');
        
   // Візуалізуємо дію
-  favoritesZone.innerHTML += `<div class="fav-item">Товар #${productId}</div>`;
+  favoritesZone.innerHTML += `<div class="fav-item">Product #${productId}</div>`;
 });
 
 productsContainer.addEventListener("click", (event) => {
@@ -144,7 +145,8 @@ function updateUI(){
     if(cartCounter){
         cartCounter.textContent = totalItems;
     }
-
+    
+    updateCartSummary();
     renderCartItems(); // Оновлюємо список товарів у кошику
 }
 
@@ -179,7 +181,7 @@ function renderCartItems() {
     const cartItemsContainer = document.getElementById("cartItemsContainer");
 
     if (cart.length === 0) {
-        cartItemsContainer.innerHTML = `<p class="cart-empty">Кошик порожній</p>`;
+        cartItemsContainer.innerHTML = `<p class="cart-empty"Cart is empty</p>`;
         cartTotalSum.textContent = calculateTotal(); // 0
         return;
     }
@@ -192,9 +194,9 @@ function renderCartItems() {
              <img src="${item.image}" alt="${item.title}" width="60" height="60">
             <p>${item.title} — $${item.price.toFixed(2)} × ${item.quantity}</p>
             <div class="cart-item-controls">
-                <button class="qty-btn" type="button" data-action="decrease" data-id="${item.id}" aria-label="Зменшити кількість: ${item.title}">−</button>
+                <button class="qty-btn" type="button" data-action="decrease" data-id="${item.id}" aria-label="Decrease quantity: ${item.title}">−</button>
                 <span>${item.quantity}</span>
-                <button class="qty-btn" type="button" data-action="increase" data-id="${item.id}" aria-label="Збільшити кількість: ${item.title}">+</button>
+                <button class="qty-btn" type="button" data-action="increase" data-id="${item.id}" aria-label="Increase quantity: ${item.title}">+</button>
             </div>
             <p>$${(item.price * item.quantity).toFixed(2)}</p>
         `;

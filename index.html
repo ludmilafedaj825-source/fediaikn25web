@@ -12,7 +12,7 @@
 <body>
     
     <header class="header">
-        <button class="menu-toggle" aria-label="Відкрити меню">
+        <button class="menu-toggle" aria-label="Open menu">
             <svg width="24" height="24"
                 xmlns="http://www.w3.org/2000/svg" 
                 fill="none" 
@@ -24,7 +24,7 @@
             </svg>
         </button>
         <h1 class="hero-title">Miscellany</h1>
-        <button class="btn-cart" aria-label="Відкрити кошик">
+        <button class="btn-cart" aria-label="Open cart">
                    <svg width="24" height="24"
                         xmlns="http://www.w3.org/2000/svg"
                         fill="none"
@@ -34,20 +34,21 @@
                         class="size-6">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z" />
                     </svg>
-                <span class="cart-counter">0</span>
+                <span class="cart-counter" id="cartCountBadge">0</span>
+                <span id="cartTotalPrice">0.00 $</span>
             </button>
         <nav class ="main-nav">
             <ul class="nav-list"> 
                 <li ><a href="index.html" > Home </a></li>
                 <li><a href="catalog.html"> Catalog </a> </li>
-                <li><a href="#News" > News </a></li>
-                <li><a href="#contacts" > Contacts </a></li>
+                <li><a href="news.html"> News </a></li>
+                <li><a href="#contacts"> Contacts </a></li>
                 <li><a href="register.html">Registration</a></li>
             </ul>
         </nav>
         <br>
         <div class="favorites-zone" id="favoritesZone">
-            <p> Get to the your favorites</p>
+            <p>Go to your favorites</p>
         </div>
     </header>
     
@@ -72,38 +73,49 @@
             <button class="btn" id="applyFilters">Apply</button>
             <button class="btn btn-outline" id="resetFilters">Reset</button>
         </aside>
-        <section class="product-content">
-            <h2> Latest News</h2>
+    <section class="product-content">
+        <h2>Products</h2>
             <div class="loader-container" id="loader">
                     <div class="spinner"></div>
                     <p>Loading...</p>
              </div>
+             <div class="search-bar" style="margin: 20px 0; display: flex; gap: 12px; align-items: center;">
+                <input type="text" id="searchInput" placeholder="Start typing the product name..." style="padding: 10px; width: 320px; border: 1px solid #ccc; border-radius: 6px;">
+                <span id="searchResultCount" style="color: #666; font-size: 14px;"></span>
+            </div>
             <div class="product" id="product-container"> 
             </div>
+        <section class="checkout-card" style="margin: 30px 0; padding: 20px; border: 1px solid #ddd; border-radius: 8px; max-width: 500px;">
+            <h3>Placing an Order</h3>
+                <form id="checkoutOrderForm" novalidate>
+                    <div class="form-row" style="margin-bottom: 12px;">
+                        <label for="clientName" style="display: block; margin-bottom: 4px;">Your full name:</label>
+                            <input type="text" id="clientName" name="clientName" placeholder="Kovalenko Oleksandr Serhiiovych" required style="width: 100%; padding: 8px; box-sizing: border-box;">
+                        <span class="input-error" id="nameError" style="color: red; font-size: 13px;"></span>
+                    </div>
 
-            <h2> My Next Goals </h2>
-            <div class="progect"> 
-                <div class="progect-item">
-                    <h3> Ціль 1 </h3>
-                    <p> Виконано лабараторну роботу №2</p>
-                    <a href="#" class="btn1">View </a>
-                </div>
-                <div class="progect-item">
-                    <h3> Ціль 2 </h3>
-                    <p> Виконано лабараторну роботу №2</p>
-                    <a href="#" class="btn1">View </a>
-                </div>
-                <div class="progect-item">
-                    <h3> Ціль 3 </h3>
-                    <p> Виконано лабараторну роботу №2</p>
-                    <a href="#" class="btn1">View </a>
-                </div>
-                <div class="progect-item">
-                    <h3> Ціль 4 </h3>
-                    <p> Виконано лабараторну роботу №2</p>
-                    <a href="#" class="btn1">View </a>
-                </div>
-            </div>
+                    <div class="form-row" style="margin-bottom: 12px;">
+                        <label for="clientPhone" style="display: block; margin-bottom: 4px;">Phone number (+380...):</label>
+                            <input type="tel" id="clientPhone" name="clientPhone" placeholder="+38 (097) 123-45-67" required style="width: 100%; padding: 8px; box-sizing: border-box;">
+                        <span class="input-error" id="phoneError" style="color: red; font-size: 13px;"></span>
+                    </div>
+
+                    <div class="form-row" style="margin-bottom: 12px;">
+                        <label for="clientEmail" style="display: block; margin-bottom: 4px;">Email:</label>
+                            <input type="email" id="clientEmail" name="clientEmail" placeholder="olexandr@example.com" required style="width: 100%; padding: 8px; box-sizing: border-box;">
+                        <span class="input-error" id="emailError" style="color: red; font-size: 13px;"></span>
+                    </div>
+
+                    <div class="form-row" style="margin-bottom: 16px;">
+                        <label for="orderPromo" style="display: block; margin-bottom: 4px;">Promo code (if you have one):</label>
+                            <input type="text" id="orderPromo" name="orderPromo" placeholder="Enter SALE10 for a 10% discount" style="width: 100%; padding: 8px; box-sizing: border-box;">
+                    </div>
+
+                    <button type="submit" id="btnPlaceOrder" style="padding: 10px 20px; background: #28a745; color: white; border: none; border-radius: 6px; cursor: pointer;">
+                       Confirm order
+                    </button>
+                </form>
+        </section>
     </section>      
     </main>
 
@@ -123,7 +135,7 @@
         <ul class="social-links">
             <li> Phone: +380967823945 </li>
             <li> Email: luhjfj@gmail.com </li>
-            <li> Adress: ifols mfjols fj 24</li>
+            <li> Address: ifols mfjols fj 24</li>
         </ul>
         <ul class="social-links"> 
             <li>                
@@ -170,9 +182,7 @@
         </form>
         <p class="footer1">FOOTER: &copy; 2026 Miscellany </p>
     </footer>
-    
-    <script src="./assets/js/main.js" type="module"></script>
-    
+
     <div class="modal-overlay hidden" id="cartOverlay">
         <div class="modal-window">
             <div class="modal-header">
@@ -186,10 +196,13 @@
             </div>
 
             <div class="modal-footer">
-                <h3>Total: <span id="cartTotalSum">0</span> $ </h3>
-                <a href="checkout.html" class="btn btn-primary" id="checkoutBtn">Place Order</a>
+               <span class="cart-counter" id="cartCountBadge">0</span>
+                <span id="cartTotalPrice">0.00 $</span>
+                <a href="#checkoutOrderForm" class="btn btn-primary" id="checkoutBtn">Place Order</a>
             </div>
         </div>
     </div>
+    <script src="./assets/js/main.js"></script>
+    <script src="./assets/js/app.js"></script>
 </body>
 </html>
