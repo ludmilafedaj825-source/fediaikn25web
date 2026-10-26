@@ -5,8 +5,10 @@
         box-sizing: border-box;
         text-decoration: none;
         list-style: none;
-        border: 0;
         outline: none; 
+    }
+    button{
+        border: 0;
     }
 
     :root {
@@ -37,6 +39,7 @@
     header {
         background-color: var(--bg-color);
         position: sticky;
+        top: 0;
     }
 
     .header{
@@ -99,76 +102,6 @@
         box-shadow: 0 6px 12px rgba(37, 99, 235, 0.3);
     }
 
-    .hero-image {
-        height: 100vh;
-        background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://plus.unsplash.com/premium_photo-1721926057308-2aa7ce470776?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
-        background-size: cover;
-        background-position: center;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        text-align: center;
-        color: white;
-        width: 100%;
-    }
-    
-    .hero-image h1{
-        margin-bottom: 2rem;
-    }
-
-    .gallery{  
-        padding: 40px;  
-    }
-
-    .gallery h2{
-        text-align: center;
-        color: var(--text-light);
-        margin-bottom: 25px;
-    }
-
-    .progect{
-        display:grid;
-        grid-template-columns: 250px 1fr 1fr 1fr;
-        gap: 2rem;
-        padding: 2rem 5%; 
-    }
-
-    .progect-card{
-        display: flex;
-        flex-direction: column;
-        gap:15px;
-        color: var(--text-light);
-        width: calc(25% - 20px);
-        min-width: 250px;
-        padding: 15px;
-    }
-
-    .progect-card img {
-        width: 100%;
-        height: 180px;    
-        object-fit: cover;
-    }
-
-    .progect-item {
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-        padding: 20px;
-        color: var(--text-light);
-    }
-
-    .progect-contect{
-        display: flex;
-        flex-direction: column;
-        gap:25px
-    }
-
-    .progect-content h2{
-        text-align: center;
-        color:  var(--text-light);
-    }
-
     .page-layout {
         display: flex;
         gap: 24px;
@@ -193,26 +126,7 @@
         display: flex;
         flex-direction: column;
         gap: 20px;
-    }
-
-    aside.aside{
-        padding: 40px;
-        background-color: var(--bg-color);
-    }
-
-    aside.aside h2{
-        flex-wrap: wrap;
-        grid-template-columns: 250px 1fr;
-        margin-bottom: 25px;
-        color: var(--text-light);
-    }
-
-    aside.aside ul{
-        display: grid;
-        grid-template-columns: 250px 1fr;
-        gap: 10px;
-        justify-content: center;
-
+        flex: 1;
     }
 
     .footer{
@@ -264,30 +178,13 @@
             flex-direction: column;
             padding: 1rem;
         }
-
-        .hero-image{
-            height: auto;
-        }
-
-        .hero-image h1{
-            font-size: 2rem;
-        }
- 
         .sidebar {
-            width: 100%;
-        }
- 
-        .progect-card {
             width: 100%;
         }
         
         .h2{
             font-size: 1rem;
         }
- 
-        .hero-image h1 {
-            font-size: 2rem;
-        } 
  
         .footer {
             flex-direction: column;
@@ -370,12 +267,6 @@
         display: none !important;
     }
 
-        
-    .hidden {
-        display: none !important;
-        opacity: 0; 
-    }
-
     .btn-cart {
         background: transparent;
         cursor: pointer;
@@ -454,7 +345,7 @@
         gap: 12px;
     }
     
-    #product-container {
+    #product-container, .product {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
         gap: 1.5rem;
@@ -467,7 +358,7 @@
     }  
 
     @media screen and (max-width: 600px) {
-        #product-container {
+        #product-container, .product {
             grid-template-columns: 1fr;
         }
     }
@@ -525,8 +416,3 @@
     .fav-item {
     padding: 4px 0;
     }
-    
-    .hidden {
-    display: none;
-    }
-    

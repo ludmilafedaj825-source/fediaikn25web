@@ -11,14 +11,16 @@
     }
 
     :root {
-        --primary-color: #7AADA6; 
-        --primary-hover: #4E8880; 
-        --accent-color:#D4C45A; 
-        --text-dark: #4f8475;    
-        --text-light: #2C4A45;   
-        --bg-color: #FFFFFF;  
+        --primary-color: #8C3B3B; 
+        --primary-hover:  #6E2A2A; 
+        --accent-color:#C9A24B; 
+        --text-dark: #3B2A20;    
+        --text-light: #5A4636;   
+        --bg-color: #FAF5EC; 
+        --card-bg: #FFFFFF; 
         --font-main: "Inter", sans-serif;
     }
+
 
     html {
         scroll-behavior: smooth;
@@ -50,11 +52,11 @@
 
     a{
         text-decoration: none;
-        color: #5A8F88;
+        color: var(--primary-color);
     }
 
     a:hover {
-        color: #2C4A45;
+        color: var(--text-dark);
     }
 
     footer a {

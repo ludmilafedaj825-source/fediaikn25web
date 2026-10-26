@@ -33,7 +33,7 @@ async function fetchProducts() {
 
 function renderProducts(products) {
     if (products.length === 0) {
-        productsContainer.innerHTML = `<p>Nothing found <p>`
+        productsContainer.innerHTML = `<p>Nothing found </p>`
         return;
     }
     productsContainer.innerHTML = products.map((product) => `
@@ -181,7 +181,7 @@ function renderCartItems() {
     const cartItemsContainer = document.getElementById("cartItemsContainer");
 
     if (cart.length === 0) {
-        cartItemsContainer.innerHTML = `<p class="cart-empty"Cart is empty</p>`;
+        cartItemsContainer.innerHTML = `<p class="cart-empty">Cart is empty</p>`;
         cartTotalSum.textContent = calculateTotal(); // 0
         return;
     }

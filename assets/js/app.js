@@ -22,10 +22,14 @@ function updateCartSummary(){
   const subtotalSum = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
 
   const cartBadge = document.getElementById('cartCountBadge');
+  const headerBadge = document.getElementById('headerCartBadge');
   const cartPriceElement = document.getElementById('cartTotalPrice');
+  const modalTotalElement = document.getElementById('cartTotalSum');
 
   if (cartBadge) cartBadge.textContent = totalItems;
+  if (headerBadge) headerBadge.textContent = totalItems;
   if (cartPriceElement) cartPriceElement.textContent = `${subtotalSum.toFixed(2)} $`;
+  if(modalTotalElement) modalTotalElement.textContent = subtotalSum.toFixed(2);
 
   return subtotalSum;
 }
@@ -142,4 +146,3 @@ function completeCheckoutProcess(name, phone, email, promo) {
   orderForm.reset();
   closeCartModal();
 }
-document.getElementById('checkoutBtn').addEventListener('click', closeCartModal);
