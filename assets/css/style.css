@@ -20,6 +20,9 @@
         --bg-color: #FAF5EC; 
         --card-bg: #FFFFFF; 
         --font-main: "Inter", sans-serif;
+        --modal-bg: rgba(0, 0, 0, 0.6);
+        --bg-card: #FFFFFF;
+        --border-color: #dee2e6;
     }
 
     html {
@@ -409,10 +412,50 @@
     background: var(--accent-color);
     border-color: var(--accent-color);
     }
+    
     .product-card.dragging {
     opacity: 0.5;
     }
     
     .fav-item {
     padding: 4px 0;
+    }
+
+    /* Перевизначення змінних для темної теми */
+    body.dark-theme {
+        --bg-primary: #1F1612;
+        --bg-card: #2B1F19;
+        --text-main: #1F1612;
+        --text-muted: #C9B8A5;
+        --border-color: #4A382D;
+        --accent-color: #C9A24B;
+        --modal-bg: rgba(0, 0, 0, 0.85);
+    }
+
+    /* Застосування змінних до базових елементів магазину */
+    body {
+    background-color: var(--bg-primary);
+    color: var(--text-main);
+    transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .product-card,
+    .modal-window,
+    .favorites-zone {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    }
+
+    .btn-theme {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
     }

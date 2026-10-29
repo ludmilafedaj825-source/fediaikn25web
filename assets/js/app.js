@@ -16,31 +16,11 @@ searchInput.addEventListener('input', (event) => {
     renderProducts(matchedProducts);
 });
 
-function updateCartSummary(){
-    const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
-    
-  const subtotalSum = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-
-  const cartBadge = document.getElementById('cartCountBadge');
-  const headerBadge = document.getElementById('headerCartBadge');
-  const cartPriceElement = document.getElementById('cartTotalPrice');
-  const modalTotalElement = document.getElementById('cartTotalSum');
-
-  if (cartBadge) cartBadge.textContent = totalItems;
-  if (headerBadge) headerBadge.textContent = totalItems;
-  if (cartPriceElement) cartPriceElement.textContent = `${subtotalSum.toFixed(2)} $`;
-  if(modalTotalElement) modalTotalElement.textContent = subtotalSum.toFixed(2);
-
-  return subtotalSum;
-}
-
-const orderForm = document.getElementById('checkoutOrderForm');
-
 orderForm.addEventListener('submit', (event) => {
-  // 1. Зупиняємо дефолтне перезавантаження браузера
+  // Зупиняємо дефолтне перезавантаження браузера
   event.preventDefault();
 
-  // 2. Збираємо значення форми за допомогою FormData
+  // Збираємо значення форми за допомогою FormData
   const formData = new FormData(orderForm);
 
   const rawName = formData.get('clientName') || '';
@@ -48,7 +28,7 @@ orderForm.addEventListener('submit', (event) => {
   const rawEmail = formData.get('clientEmail') || '';
   const rawPromo = formData.get('orderPromo') || '';
 
-  // 3. Санітизація та очищення введених даних методами рядків:
+  // Санітизація та очищення введених даних методами рядків:
   // - видаляємо пробіли з країв та прибираємо дублюючі пробіли всередині:
   const cleanName = rawName.trim().replace(/\s+/g, ' ');
 
@@ -70,26 +50,26 @@ orderForm.addEventListener('submit', (event) => {
 function validateCheckoutForm(name, phone, email) {
   let isValid = true;
 
-  // Очищаємо попередні повідомлення про помилки
+  // Очищення попередніх повідомлень про помилки
   document.getElementById('nameError').textContent = '';
   document.getElementById('phoneError').textContent = '';
   document.getElementById('emailError').textContent = '';
 
-  // 1. Валідація імені: щонайменше два слова (ім'я та прізвище) довжиною від 2 символів
+  // Валідація імені
   const words = name.split(' ').filter(Boolean);
   if (words.length < 2 || name.length < 5) {
     document.getElementById('nameError').textContent = "Enter your full name (at least 2 words).";
     isValid = false;
   }
 
-  // 2. Валідація українського мобільного номера через регулярний вираз
+  // Валідація українського мобільного номера через регулярний вираз
   const phonePattern = /^\+?380\d{9}$/;
   if (!phonePattern.test(phone)) {
     document.getElementById('phoneError').textContent = "Enter a valid number in the format +380XXXXXXXXX.";
     isValid = false;
   }
 
-  // 3. Валідація електронної пошти
+  // Валідація електронної пошти
   const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
   if (!emailPattern.test(email)) {
     document.getElementById('emailError').textContent = "Please enter a valid mailing address (e.g. user@mail.com).";
@@ -122,7 +102,7 @@ function completeCheckoutProcess(name, phone, email, promo) {
       phone: phone,
       email: email
     },
-    // Трансформуємо елементи кошика в оптимізований масив рядків чека за допомогою map():
+
     items: cart.map(item => ({
       id: item.id,
       title: item.title,
@@ -139,10 +119,8 @@ function completeCheckoutProcess(name, phone, email, promo) {
   console.log("Order created (JSON Payload):", orderData);
   alert(`Thank you, ${name}! Order amount ${finalAmount} $ successfully accepted.`);
 
-  // Очищаємо кошик та скидаємо поля форми
-  cart = [];
-  updateCartSummary();
-  updateUI();  
+  sessionStorage.removeItem(DRAFT_ORDER_KEY); 
+  clearCart();                                  
   orderForm.reset();
   closeCartModal();
 }
