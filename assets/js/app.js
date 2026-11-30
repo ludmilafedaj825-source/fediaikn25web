@@ -1,21 +1,3 @@
-const searchInput = document.getElementById('searchInput');
-const searchResultCount = document.getElementById('searchResultCount');
-
-searchInput.addEventListener('input', (event) => {
-    const searchQuery = event.target.value.trim().toLowerCase();
-
-    const matchedProducts = globalStoreProducts.filter((product) =>
-        product.title.toLowerCase().includes(searchQuery)
-    );
-
-    if (searchQuery.length > 0){
-        searchResultCount.textContent = `Products found: ${matchedProducts.length}`
-    } else {
-        searchResultCount.textContent = '';
-    }
-    renderProducts(matchedProducts);
-});
-
 orderForm.addEventListener('submit', (event) => {
   // Зупиняємо дефолтне перезавантаження браузера
   event.preventDefault();

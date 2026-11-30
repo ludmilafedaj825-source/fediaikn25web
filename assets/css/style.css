@@ -23,6 +23,9 @@
         --modal-bg: rgba(0, 0, 0, 0.6);
         --bg-card: #FFFFFF;
         --border-color: #dee2e6;
+        --bg-primary: var(--bg-color);
+        --text-main: var(--text-light);
+        --text-muted: #7A6652;
     }
 
     html {
@@ -409,53 +412,185 @@
     }
     
     .favorites-zone.drag-over {
-    background: var(--accent-color);
-    border-color: var(--accent-color);
+        background: var(--accent-color);
+        border-color: var(--accent-color);
     }
     
     .product-card.dragging {
-    opacity: 0.5;
+        opacity: 0.5;
     }
     
     .fav-item {
-    padding: 4px 0;
+        padding: 4px 0;
     }
-
-    /* Перевизначення змінних для темної теми */
+    /* Темна тема */
     body.dark-theme {
-        --bg-primary: #1F1612;
-        --bg-card: #2B1F19;
-        --text-main: #1F1612;
-        --text-muted: #C9B8A5;
-        --border-color: #4A382D;
-        --accent-color: #C9A24B;
-        --modal-bg: rgba(0, 0, 0, 0.85);
+        --dt: #ECE7E1;    
+        --bg-primary: #181210;
+        --bg-card: #241B17;
+        --text-main: var(--dt);
+        --text-muted: #A89B8C;
+        --border-color: #3D2F27;
+        --accent-color: #D4AF5A;
+
+        background-color: #181210;
+        color: var(--dt);
     }
 
-    /* Застосування змінних до базових елементів магазину */
-    body {
-    background-color: var(--bg-primary);
-    color: var(--text-main);
-    transition: background-color 0.3s ease, color 0.3s ease;
+    body.dark-theme .header {
+        background-color: #1F1613;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+    }
+
+    body.dark-theme .btn-cart,
+    body.dark-theme .menu-toggle,
+    body.dark-theme .aside,
+    body.dark-theme .aside li {
+        color: var(--dt);
+    }
+
+    body.dark-theme a {
+        color: #E3A58F;
+    }
+
+    body.dark-theme a:hover {
+        color: #D4AF5A;
+    }
+
+    body.dark-theme .promo {
+        background: #D4AF5A;
+    }
+
+    body.dark-theme .promo h2,
+    body.dark-theme .promo .btn,
+    body.dark-theme .promo-badge {
+        color: #2A1D14;
+    }
+
+    body.dark-theme .promo .btn {
+        background: #ECE7E1;
+    }
+
+    body.dark-theme .footer {
+        background-color: #0F0B09;
+    }
+
+    body.dark-theme .footer,
+    body.dark-theme .footer li,
+    body.dark-theme .footer p,
+    body.dark-theme .footer label,
+    body.dark-theme .footer a {
+        color: var(--dt);
+    }
+
+    /* Кнопки та пагінація */
+    body.dark-theme .btn,
+    body.dark-theme .qty-btn,
+    body.dark-theme .cart-counter {
+        color: #FFFFFF;
+    }
+
+    body.dark-theme .page-btn.is-active {
+        color: #181210;
+    }
+
+    body.dark-theme .favorites-zone {
+        border-color: #D4AF5A;
     }
 
     .product-card,
     .modal-window,
     .favorites-zone {
-    background-color: var(--bg-card);
-    border: 1px solid var(--border-color);
-    color: var(--text-main);
+        background-color: var(--bg-card);
+        border: 1px solid var(--border-color);
+        color: var(--text-main);
     }
 
     .btn-theme {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 14px;
-    background-color: var(--bg-card);
-    color: var(--text-main);
-    border: 1px solid var(--border-color);
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 14px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 14px;
+        background-color: var(--bg-card);
+        color: var(--text-main);
+        border: 1px solid var(--border-color);
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 14px;
+    }
+
+    .catalog-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+        margin: 20px 0 8px;
+    }
+
+    .toolbar-control {
+        padding: 10px 12px;
+        min-width: 200px;
+        background-color: var(--bg-card);
+        color: var(--text-main);
+        border: 1px solid var(--border-color);
+        border-radius: 6px;
+        font-size: 14px;
+    }
+
+    #searchInput {
+        flex: 1 1 260px;
+    }
+
+    .btn-secondary {
+        padding: 10px 14px;
+        background-color: var(--bg-card);
+        color: var(--text-main);
+        border: 1px solid var(--border-color);
+        border-radius: 6px;
+        cursor: pointer;
+    }
+
+    .catalog-info {
+        margin: 0 0 16px;
+        color: var(--text-muted);
+        font-size: 14px;
+    }
+
+    .pagination {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin: 28px 0;
+    }
+
+    .pagination:empty {
+        display: none;
+    }
+
+    .page-btn {
+        min-width: 40px;
+        padding: 8px 12px;
+        background-color: var(--bg-card);
+        color: var(--text-main);
+        border: 1px solid var(--border-color);
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 14px;
+    }
+
+    .page-btn:hover:not(:disabled) {
+        border-color: var(--accent-color);
+    }
+
+    .page-btn.is-active {
+        background-color: var(--accent-color);
+        border-color: var(--accent-color);
+        color: #ffffff;
+        font-weight: 600;
+    }
+
+    .page-btn:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
     }
