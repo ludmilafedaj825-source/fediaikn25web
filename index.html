@@ -12,9 +12,9 @@
 <body>
     
     <header class="header">
-        <button id="themeToggleBtn" class="btn btn-theme" aria-label="Toggle theme">
+        <button id="themeToggleBtn" class="btn btn-theme" aria-label="Перемкнути тему">
             <span class="theme-icon">🌙</span>
-            <span class="theme-text">Dark Theme</span>
+            <span class="theme-text">Темна тема</span>
         </button>
         <button class="menu-toggle" aria-label="Open menu">
             <svg width="24" height="24"
@@ -63,56 +63,31 @@
     </section>
 
     <main class="page-layout">
+        <aside class="sidebar">
+            <h3>Filters</h3>
+            <ul>
+                <li><label><input type="checkbox">Clothing</label></li>
+                <li><label><input type="checkbox">Accessories</label></li>
+                <li><label><input type="checkbox">Decor</label></li>
+                <li><label><input type="checkbox">Stationery</label></li>
+                <li><label><input type="checkbox">Children's Clothing</label></li>
+            </ul>
+            <button class="btn" id="applyFilters">Apply</button>
+            <button class="btn btn-outline" id="resetFilters">Reset</button>
+        </aside>
     <section class="product-content">
         <h2>Products</h2>
             <div class="loader-container" id="loader">
                     <div class="spinner"></div>
                     <p>Loading...</p>
              </div>
-             <section class="catalog-toolbar" aria-label="Catalog filters">
-                <input
-                    type="search"
-                    id="searchInput"
-                    class="toolbar-control"
-                    placeholder="Search by product name..."
-                    maxlength="50"
-                    autocomplete="off"
-                >
-                <select id="categorySelect" class="toolbar-control" aria-label="Категорія">
-                    <option value="all">All categories</option>
-                    <!-- Решта категорій додається динамічно з JavaScript -->
-                </select>
-
-                <select id="sortSelect" class="toolbar-control" aria-label="Сортування">
-                    <option value="default">Default</option>
-                    <option value="price_asc">Price: Low to High</option>
-                    <option value="price_desc">Price: High to Low</option>
-                    <option value="title_asc">Title: A → Z</option>
-                    <option value="rating_desc">Rating: Highest First</option> 
-                </select>
-
-                <select id="perPageSelect" class="toolbar-control" aria-label="Items per page">
-                    <option value="4">4</option>
-                    <option value="6">6</option>
-                    <option value="8">8</option>
-                    <option value="12">12</option>
-                </select>
-
-                <label for="minPriceInput">Min price:</label>
-                <input id="minPriceInput" class="toolbar-control" type="number" min="0" step="any" inputmode="decimal">
-                <label for="maxPriceInput">Max price:</label>
-                <input id="maxPriceInput" class="toolbar-control" type="number" min="0" step="any" inputmode="decimal">
-
-                <button type="button" id="resetFiltersBtn" class="btn btn-secondary">Reset</button>
-                <button type="button" id="shareLinkBtn" class="btn btn-secondary">🔗 Share</button>
-                </section>
-
-                <!-- Інформаційний рядок: "Показано 7–12 з 20 товарів" -->
-                <p id="catalogInfo" class="catalog-info" aria-live="polite"></p>
-                    <div class="product" id="product-container"></div>
-                <!-- Новий контейнер посторінкової навігації -->
-                <nav id="pagination" class="pagination" aria-label="Catalog pages"></nav>
-            </section>      
+             <div class="search-bar" style="margin: 20px 0; display: flex; gap: 12px; align-items: center;">
+                <input type="text" id="searchInput" placeholder="Start typing the product name..." style="padding: 10px; width: 320px; border: 1px solid #ccc; border-radius: 6px;">
+                <span id="searchResultCount" style="color: #666; font-size: 14px;"></span>
+            </div>
+            <div class="product" id="product-container"> 
+            </div>
+    </section>      
     </main>
 
     <aside class="aside">
