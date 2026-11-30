@@ -13,11 +13,11 @@ function applyTheme(themeName) {
   if (themeName === 'dark') {
     document.body.classList.add('dark-theme');
     if (themeIcon) themeIcon.textContent = '☀️';
-    if (themeText) themeText.textContent = 'Light Theme';
+    if (themeText) themeText.textContent = 'Світла тема';
   } else {
     document.body.classList.remove('dark-theme');
     if (themeIcon) themeIcon.textContent = '🌙';
-    if (themeText) themeText.textContent = 'Dark Theme';
+    if (themeText) themeText.textContent = 'Темна тема';
   }
 }
 
@@ -62,7 +62,7 @@ function loadCartFromStorage() {
     }
     return [];
   } catch (error) {
-    console.error('Problem with localStorage:', error);
+    console.error('Помилка парсингу кошика з localStorage:', error);
     // У разі пошкодження формату безпечно очищаємо некоректний запис
     localStorage.removeItem(CART_STORAGE_KEY);
     return [];
@@ -75,7 +75,7 @@ function saveCartToStorage() {
     const serializedData = JSON.stringify(cart);
     localStorage.setItem(CART_STORAGE_KEY, serializedData);
   } catch (error) {
-    console.error('Problem with localStorage:', error);
+    console.error('Помилка збереження кошика у Web Storage:', error);
   }
 }
 
@@ -85,7 +85,7 @@ function loadFavoritesFromStorage() {
     const rawData = localStorage.getItem(FAVORITES_STORAGE_KEY);
     return rawData ? JSON.parse(rawData) : [];
   } catch (error) {
-    console.error('Problem with localStorage:', error);
+    console.error('Помилка завантаження Favorites:', error);
     return [];
   }
 }
@@ -99,7 +99,6 @@ let globalStoreProducts = [];
 let cart = loadCartFromStorage(); // кошик береться зі сховища
 let favoriteProductIds = loadFavoritesFromStorage(); // улюблені беруться зі сховища
 
-
 const productsContainer = document.getElementById("product-container");
 const favoritesZone = document.getElementById('favoritesZone');
 
@@ -111,438 +110,11 @@ const orderForm = document.getElementById('checkoutOrderForm');
 
 const cartItemsContainer = document.getElementById("cartItemsContainer");
 
-// Значення за замовчуванням. Object.freeze() захищає їх від випадкової мутації
-const CATALOG_DEFAULTS = Object.freeze({
-  q: '',            // пошуковий запит
-  category: 'all',  // категорія товару
-  sort: 'default',  // критерій сортування
-  minPrice: null,
-  maxPrice: null,
-  perPage: 6,       // кількість товарів на сторінці
-  page: 1           // номер сторінки пагінації
-});
-
-// Білий список (Allowlist) допустимих значень сортування
-const ALLOWED_SORTS = ['default', 'price_asc', 'price_desc', 'title_asc', 'rating_desc'];
-
-const ALLOWED_PAGE_SIZES = [4, 6, 8, 12];
-
-// Максимальна довжина пошукового запиту (захист від надто довгих URL)
-const MAX_QUERY_LENGTH = 50;
-
-// Поточний стан каталогу: створюємо поверхневу копію дефолтів через spread
-let catalogState = { ...CATALOG_DEFAULTS };
-
-// Посилання на елементи панелі керування
-const categorySelect = document.getElementById('categorySelect');
-const minPriceInput = document.getElementById('minPriceInput');
-const maxPriceInput = document.getElementById('maxPriceInput');
-const sortSelect = document.getElementById('sortSelect');
-const perPageSelect = document.getElementById('perPageSelect');
-const resetFiltersBtn = document.getElementById('resetFiltersBtn');
-const shareLinkBtn = document.getElementById('shareLinkBtn');
-const paginationContainer = document.getElementById('pagination');
-const catalogInfo = document.getElementById('catalogInfo');
-const searchInput = document.getElementById('searchInput');
-
-// Читає стан каталогу з поточного URL та валідує кожен параметр
-function readStateFromURL() {
-  const params = new URLSearchParams(window.location.search);
-
-  //  Пошуковий запит: обрізаємо пробіли та довжину
-  const q = (params.get('q') || '').trim().slice(0, MAX_QUERY_LENGTH);
-
-  // Категорія: остаточна перевірка виконується після завантаження товарів
-  const category = params.get('category') || CATALOG_DEFAULTS.category;
-
-  // Сортування: дозволені лише значення з білого списку
-  const rawSort = params.get('sort');
-  const sort = ALLOWED_SORTS.includes(rawSort) ? rawSort : CATALOG_DEFAULTS.sort;
-
-  //Сторінка: лише ціле додатне число, інакше — 1
-  const rawPage = Number.parseInt(params.get('page'), 10);
-  const page = Number.isInteger(rawPage) && rawPage > 0 ? rawPage : CATALOG_DEFAULTS.page;
-
-  const rawPerPage = Number(params.get('perPage'));
-  const perPage = ALLOWED_PAGE_SIZES.includes(rawPerPage)
-    ? rawPerPage
-    : CATALOG_DEFAULTS.perPage;
-
-  const minPrice = readPriceParam(params, 'minPrice');
-  const maxPrice = readPriceParam(params, 'maxPrice');
-
-  return { q, category, sort, minPrice, maxPrice, perPage, page };
-}
-
-function readPriceParam(params, name) {
-  const rawValue = params.get(name);
-  if (rawValue === null || rawValue.trim() === '') return null;
-
-  const value = Number(rawValue);
-  return Number.isNaN(value) || !Number.isFinite(value) || value < 0
-    ? null
-    : value;
-}
-
-// Повертає масив унікальних категорій із завантажених товарів
-function getAvailableCategories(products) {
-  // Set автоматично прибирає дублікати
-  return [...new Set(products.map(product => product.category))];
-}
-
-// Перевіряє, чи існує категорія з URL у реальному каталозі
-function validateCategory(category) {
-  const categories = getAvailableCategories(globalStoreProducts);
-  return categories.includes(category) ? category : CATALOG_DEFAULTS.category;
-}
-
-// Формує об'єкт URL на основі поточного стану каталогу
-function buildCatalogURL(state) {
-  const url = new URL(window.location.href);
-  const params = new URLSearchParams();
-
-  // Записуємо лише ті параметри, що відрізняються від значень за замовчуванням
-  if (state.q) params.set('q', state.q);
-  if (state.category !== CATALOG_DEFAULTS.category) params.set('category', state.category);
-  if (state.sort !== CATALOG_DEFAULTS.sort) params.set('sort', state.sort);
-  if (state.minPrice !== null) params.set('minPrice', String(state.minPrice));
-  if (state.maxPrice !== null) params.set('maxPrice', String(state.maxPrice));
-  if (state.perPage !== CATALOG_DEFAULTS.perPage) params.set('perPage', String(state.perPage));
-  if (state.page !== CATALOG_DEFAULTS.page) params.set('page', String(state.page));
-
-  // URLSearchParams автоматично кодує пробіли, апострофи та кирилицю
-  url.search = params.toString();
-  return url;
-}
-
-// Синхронізує адресний рядок зі станом каталогу
-// mode: 'push' — новий запис в історії, 'replace' — заміна поточного запису
-function syncURL(mode = 'push') {
-  const newURL = buildCatalogURL(catalogState);
-
-  // Якщо адреса не змінилася — не створюємо дублікат запису в історії
-  if (newURL.href === window.location.href) return;
-
-  // Передаємо копію стану як history.state (знадобиться для налагодження)
-  const stateSnapshot = { ...catalogState };
-
-  if (mode === 'replace') {
-    history.replaceState(stateSnapshot, '', newURL);
-  } else {
-    history.pushState(stateSnapshot, '', newURL);
-  }
-}
-
-// Етап 1. Фільтрація за пошуковим запитом та категорією
-function filterProducts(products, { q, category, minPrice, maxPrice }) {
-  const normalizedQuery = q.toLowerCase();
-
-  return products.filter(product => {
-    const matchesQuery = product.title.toLowerCase().includes(normalizedQuery);
-    const matchesCategory = category === 'all' || product.category === category;
-    const matchesMinPrice = minPrice === null || product.price >= minPrice;
-    const matchesMaxPrice = maxPrice === null || product.price <= maxPrice;
-    return matchesQuery && matchesCategory && matchesMinPrice && matchesMaxPrice;
-  });
-}
-
-// Етап 2. Сортування
-function sortProducts(products, sort) {
-  const sorted = [...products];
-
-  switch (sort) {
-    case 'price_asc':
-      return sorted.sort((a, b) => a.price - b.price);
-    case 'price_desc':
-      return sorted.sort((a, b) => b.price - a.price);
-    case 'title_asc':
-      return sorted.sort((a, b) => a.title.localeCompare(b.title));
-    case 'rating_desc':
-      // Опціональний ланцюжок ?. захищає від товарів без рейтингу
-      return sorted.sort((a, b) => (b.rating?.rate ?? 0) - (a.rating?.rate ?? 0));
-    default:
-      return sorted; // порядок, у якому товари прийшли з сервера
-  }
-}
-
-// Етап 3. Пагінація
-function paginateProducts(products, page, perPage) {
-  const totalItems = products.length;
-  const totalPages = Math.max(1, Math.ceil(totalItems / perPage));
-
-  // Обмежуємо номер сторінки діапазоном [1; totalPages]
-  const currentPage = Math.min(Math.max(page, 1), totalPages);
-
-  const startIndex = (currentPage - 1) * perPage;
-  const endIndex = startIndex + perPage;
-
-  return {
-    items: products.slice(startIndex, endIndex),
-    totalItems,
-    totalPages,
-    currentPage,
-    startIndex
-  };
-}
-
-// Головна функція: стан → конвеєр → DOM → URL
-function updateCatalog(historyMode = null) {
-  const filtered = filterProducts(globalStoreProducts, catalogState);
-  const sorted = sortProducts(filtered, catalogState.sort);
-  const { items, totalItems, totalPages, currentPage, startIndex } =
-    paginateProducts(sorted, catalogState.page, catalogState.perPage);
-
-  // Якщо в URL була неіснуюча сторінка (наприклад, ?page=99) — виправляємо стан
-  if (currentPage !== catalogState.page) {
-    catalogState.page = currentPage;
-    historyMode = historyMode || 'replace';
-  }
-  renderProducts(items);
-  renderPagination(currentPage, totalPages);
-  renderCatalogInfo(totalItems, startIndex, items.length);
-
-  if (historyMode) {
-    syncURL(historyMode);
-  }
-}
-
-// Інформаційний рядок над каталогом
-function renderCatalogInfo(totalItems, startIndex, shownCount) {
-  if (!catalogInfo) return;
-
-  if (totalItems === 0) {
-    // textContent замість innerHTML: запит із URL не буде виконано як HTML-код (захист від XSS)
-    catalogInfo.textContent = catalogState.q
-      ? `In the search for «${catalogState.q}» nothing was found`
-      : 'There are no products in this category yet';
-    return;
-  }
-
-  const from = startIndex + 1;
-  const to = startIndex + shownCount;
-  catalogInfo.textContent = `Showing ${from}–${to} of ${totalItems} products`;
-}
-
-// Генерація кнопок пагінації
-function renderPagination(currentPage, totalPages) {
-  if (!paginationContainer) return;
-
-  // Якщо сторінка одна — пагінація не потрібна
-  if (totalPages <= 1) {
-    paginationContainer.innerHTML = '';
-    return;
-  }
-
-  // Масив номерів [1, 2, ..., totalPages]
-  const pageNumbers = Array.from({ length: totalPages }, (_, index) => index + 1);
-
-  paginationContainer.innerHTML = `
-    <button class="page-btn" data-page="${currentPage - 1}"
-      ${currentPage === 1 ? 'disabled' : ''} aria-label="Previous page">‹</button>
-
-    ${pageNumbers.map(number => `
-      <button class="page-btn ${number === currentPage ? 'is-active' : ''}"
-        data-page="${number}"
-        ${number === currentPage ? 'aria-current="page"' : ''}>${number}</button>
-    `).join('')}
-
-    <button class="page-btn" data-page="${currentPage + 1}"
-      ${currentPage === totalPages ? 'disabled' : ''} aria-label="Next page">›</button>
-  `;
-}
-
-//Делагування подій для пагінації: клік на кнопки пагінації
-if (paginationContainer) {
-  paginationContainer.addEventListener('click', (event) => {
-    const button = event.target.closest('.page-btn');
-    if (!button || button.disabled) return;
-
-    navigateToPage(Number(button.dataset.page));
-  });
-}
-
-function navigateToPage(targetPage) {
-  const filtered = filterProducts(globalStoreProducts, catalogState);
-  const totalPages = Math.max(1, Math.ceil(filtered.length / catalogState.perPage));
-  if (targetPage < 1 || targetPage > totalPages || targetPage === catalogState.page) return;
-
-  catalogState.page = targetPage;
-  updateCatalog('push');
-  document.querySelector('.catalog-toolbar')?.scrollIntoView({ behavior: 'smooth' });
-}
-
-document.addEventListener('keydown', (event) => {
-  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
-  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-
-  const activeElement = document.activeElement;
-  if (activeElement?.matches('input, textarea, select, [contenteditable="true"]')
-      || activeElement?.isContentEditable) {
-    return;
-  }
-
-  const targetPage = catalogState.page + (event.key === 'ArrowRight' ? 1 : -1);
-  const filtered = filterProducts(globalStoreProducts, catalogState);
-  const totalPages = Math.max(1, Math.ceil(filtered.length / catalogState.perPage));
-  if (targetPage < 1 || targetPage > totalPages) return;
-
-  event.preventDefault();
-  navigateToPage(targetPage);
-});
-
-// Універсальна функція затримки виклику (debounce)
-function debounce(callback, delay = 300) {
-  let timerId = null;
-  return (...args) => {
-    clearTimeout(timerId);
-    timerId = setTimeout(() => callback(...args), delay);
-  };
-}
-
-// Перенесення значень стану в елементи керування (потрібно при старті та popstate)
-function applyStateToControls() {
-  if (searchInput) searchInput.value = catalogState.q;
-  if (categorySelect) categorySelect.value = catalogState.category;
-  if (minPriceInput) minPriceInput.value = catalogState.minPrice ?? '';
-  if (maxPriceInput) maxPriceInput.value = catalogState.maxPrice ?? '';
-  if (sortSelect) sortSelect.value = catalogState.sort;
-  if (perPageSelect) perPageSelect.value = String(catalogState.perPage);
-}
-
-// 1. Живий пошук: replaceState, щоб не засмічувати історію
-if (searchInput) {
-  const handleSearch = debounce((value) => {
-    catalogState.q = value.trim().slice(0, MAX_QUERY_LENGTH);
-    catalogState.page = 1; // новий запит — завжди з першої сторінки
-    updateCatalog('replace');
-  }, 300);
-
-  searchInput.addEventListener('input', (event) => handleSearch(event.target.value));
-}
-
-// 2. Категорія: pushState
-if (categorySelect) {
-  categorySelect.addEventListener('change', (event) => {
-    catalogState.category = event.target.value;
-    catalogState.page = 1; // інакше можна опинитися на неіснуючій сторінці нової вибірки
-    updateCatalog('push');
-  });
-}
-
-function handlePriceFilterChange() {
-  const minPrice = readPriceInput(minPriceInput);
-  const maxPrice = readPriceInput(maxPriceInput);
-  if (minPrice === undefined || maxPrice === undefined) return;
-
-  catalogState.minPrice = minPrice;
-  catalogState.maxPrice = maxPrice;
-  catalogState.page = 1;
-  updateCatalog('push');
-}
-
-function readPriceInput(input) {
-  if (!input) return null;
-
-  const rawValue = input.value.trim();
-  input.setCustomValidity('');
-  if (rawValue === '') return null;
-
-  const value = Number(rawValue);
-  if (Number.isNaN(value) || !Number.isFinite(value) || value < 0) {
-    input.setCustomValidity('Enter a valid non-negative price.');
-    input.reportValidity();
-    return undefined;
-  }
-
-  return value;
-}
-
-if (minPriceInput) minPriceInput.addEventListener('change', handlePriceFilterChange);
-if (maxPriceInput) maxPriceInput.addEventListener('change', handlePriceFilterChange);
-
-// 3. Сортування: pushState
-if (sortSelect) {
-  sortSelect.addEventListener('change', (event) => {
-    catalogState.sort = event.target.value;
-    catalogState.page = 1;
-    updateCatalog('push');
-  });
-}
-
-if (perPageSelect) {
-  perPageSelect.addEventListener('change', (event) => {
-    catalogState.perPage = Number(event.target.value);
-    catalogState.page = 1;
-    updateCatalog('push');
-  });
-}
-
-// 4. Скидання всіх фільтрів до значень за замовчуванням
-if (resetFiltersBtn) {
-  resetFiltersBtn.addEventListener('click', () => {
-    catalogState = { ...CATALOG_DEFAULTS };
-    applyStateToControls();
-    updateCatalog('push');
-  });
-}
-
-window.addEventListener('popstate', (event) => {
-  // event.state містить знімок, переданий у pushState (корисно для налагодження)
-  console.log('popstate → history.state:', event.state);
-
-  // Надійніше перечитати стан з URL: так коректно обробляються і записи,
-  // створені вручну або до завантаження скрипта (у них event.state === null)
-  catalogState = readStateFromURL();
-  catalogState.category = validateCategory(catalogState.category);
-
-  applyStateToControls();
-  updateCatalog(); // БЕЗ аргументу: при навігації по історії нічого не записуємо в неї
-});
-
-// Заповнення списку категорій на основі завантажених товарів
-function populateCategorySelect(products) {
-  if (!categorySelect) return;
-
-  const categories = getAvailableCategories(products);
-
-  // Залишаємо пункт "Усі категорії" і додаємо решту
-  categorySelect.innerHTML = '<option value="all">All categories</option>';
-
-  categories.forEach(category => {
-    const option = document.createElement('option');
-    option.value = category;
-    // textContent — безпечне виведення даних, отриманих із зовнішнього API
-    option.textContent = category.charAt(0).toUpperCase() + category.slice(1);
-    categorySelect.append(option);
-  });
-}
-//Кнопка "Поділитися посиланням"
-if (shareLinkBtn) {
-  shareLinkBtn.addEventListener('click', async () => {
-    const originalText = shareLinkBtn.textContent;
-
-    try {
-      // Clipboard API доступний лише в безпечному контексті (https або localhost / 127.0.0.1)
-      await navigator.clipboard.writeText(window.location.href);
-      shareLinkBtn.textContent = '✅ Copied!';
-    } catch (error) {
-      console.error('Cannot copy to clipboard:', error);
-      // Запасний варіант: показуємо адресу для ручного копіювання
-      window.prompt('Copy the link manually:', window.location.href);
-    }
-
-    // Повертаємо текст кнопки через 2 секунди
-    setTimeout(() => {
-      shareLinkBtn.textContent = originalText;
-    }, 2000);
-  });
-}
-
 async function fetchProducts() {
     try {
         // Надсилаємо мережевий GET-запит
         const response = await fetch(
-        "https://fakestoreapi.com/products",
+        "https://fakestoreapi.com/products?limit=8",
         );
 
         // Перевіряємо чи статус відповіді ОК (200-299)
@@ -577,35 +149,32 @@ function renderProducts(products) {
             <img src="${product.image}" alt="${product.title}" draggable="false">
             <h3>${product.title}</h3>
             <p class="author"> Category: ${product.category}</p>
-            <p class="rating">${Number.isFinite(product.rating?.rate)
-              ? `★ ${product.rating.rate.toFixed(1)} (${product.rating.count ?? 0} reviews)`
-              : 'No customer rating'}</p>
             <p class="price"> $${product.price.toFixed(2)}</p>
             <button class="btn btn-buy" data-id="${product.id}"> Buy </button>
         </article>
     `).join("");
 }
 
-async function initShop() {
-  const loader = document.getElementById('loader');
-  loader.classList.remove('hidden');
-  productsContainer.innerHTML = '';
-  try{
-      globalStoreProducts = await fetchProducts();
-      populateCategorySelect(globalStoreProducts);
-      catalogState = readStateFromURL();
-      catalogState.category = validateCategory(catalogState.category);
-      applyStateToControls();
-      updateCatalog('replace');
-      renderFavoritesZone();
-  }
-  catch (error) {
-    productsContainer.innerHTML = `<p class="error">Error loading products. Please try again later.</p>`;
-    if (catalogInfo) catalogInfo.textContent = '';
-  } finally {
-    // #4: спінер ховається і при успіху, і при помилці
-    loader.classList.add('hidden');
-  }
+async function initShop(){
+    const loader = document.getElementById("loader");
+
+    loader.classList.remove("hidden");
+    productsContainer.innerHTML="";//очищення сітки
+
+    try{
+        //чекаємо півтори секунди
+        const data = await fetchProducts();
+
+        globalStoreProducts = data; //записуємо дані в глобальну змінну
+        //спінер хоавається, якщо відповідь від сервера позитивна
+        loader.classList.add("hidden");
+        renderProducts(data);
+        renderFavoritesZone();
+    } catch (error){
+        //якщо сталася помилка сервера, реджект
+        loader.classList.add("hidden");
+        productsContainer.innerHTML = `<p class="error">Error: ${error.message}</p>`;
+    }
 }
 
 productsContainer.addEventListener('dragstart', (event) => {
@@ -617,7 +186,9 @@ productsContainer.addEventListener('dragstart', (event) => {
 });
 
 productsContainer.addEventListener('dragend', (event) => {
-    event.target.classList?.remove('dragging');
+  if (event.target.classList.contains("btn-buy")) {
+        addToCart(event.target.dataset.id);
+    }
 });
 
 // Функція візуального відображення зони улюбленого
@@ -625,7 +196,7 @@ function renderFavoritesZone() {
   if (!favoritesZone) return;
 
   if (favoriteProductIds.length === 0) {
-    favoritesZone.innerHTML = '<p class="empty-fav">Drag items here to add to favorites</p>';
+    favoritesZone.innerHTML = '<p class="empty-fav">Перетягніть сюди товари в Улюблене</p>';
     return;
   }
 
@@ -633,7 +204,7 @@ function renderFavoritesZone() {
   const favoriteItems = globalStoreProducts.filter(product => favoriteProductIds.includes(product.id));
 
   favoritesZone.innerHTML = `
-    <h4>Favorite Products (${favoriteItems.length}):</h4>
+    <h4>Обрані товари (${favoriteItems.length}):</h4>
     <div class="fav-chips" style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px;">
       ${favoriteItems.map(item => `
         <span class="fav-chip" style="background: var(--bg-primary); border: 1px solid var(--border-color); padding: 4px 10px; border-radius: 20px; font-size: 13px; display: inline-flex; align-items: center; gap: 6px;">
@@ -897,4 +468,5 @@ document.addEventListener('DOMContentLoaded', () => {
   updateUI();
 });
 
+renderFavoritesZone();
 initShop();
