@@ -118,7 +118,6 @@ function completeCheckoutProcess(name, phone, email, promo) {
 
   console.log("Order created (JSON Payload):", orderData);
   alert(`Thank you, ${name}! Order amount ${finalAmount} $ successfully accepted.`);
-
   sessionStorage.removeItem(DRAFT_ORDER_KEY); 
   clearCart();                                  
   orderForm.reset();
