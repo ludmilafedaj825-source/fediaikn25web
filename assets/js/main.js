@@ -441,7 +441,6 @@ if (orderForm) {
     saveOrderFormDraft();
   });
 }
-
 // Слухач синхронізації між паралельними вкладками одного браузера
 window.addEventListener('storage', (event) => {
   // 1. Якщо змінився стан кошика в іншій вкладці:
