@@ -459,3 +459,23 @@
     cursor: pointer;
     font-size: 14px;
     }
+
+    /* Попередній перегляд DTO ===== */
+    .dto-preview-box {
+    margin-top: 16px;
+    padding: 10px 12px;
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    }
+
+    .dto-preview-code {
+    margin: 10px 0 0;
+    max-height: 220px;
+    overflow: auto;
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--text-main);
+    white-space: pre-wrap;
+    word-break: break-word;
+    }

@@ -12,9 +12,9 @@
 <body>
     
     <header class="header">
-        <button id="themeToggleBtn" class="btn btn-theme" aria-label="Перемкнути тему">
+        <button id="themeToggleBtn" class="btn btn-theme" aria-label="Toggle theme">
             <span class="theme-icon">🌙</span>
-            <span class="theme-text">Темна тема</span>
+            <span class="theme-text">Dark Theme</span>
         </button>
         <button class="menu-toggle" aria-label="Open menu">
             <svg width="24" height="24"
@@ -63,44 +63,40 @@
     </section>
 
     <main class="page-layout">
-        <aside class="sidebar">
-            <h3>Filters</h3>
-            <ul>
-                <li><label><input type="checkbox">Clothing</label></li>
-                <li><label><input type="checkbox">Accessories</label></li>
-                <li><label><input type="checkbox">Decor</label></li>
-                <li><label><input type="checkbox">Stationery</label></li>
-                <li><label><input type="checkbox">Children's Clothing</label></li>
-            </ul>
-            <button class="btn" id="applyFilters">Apply</button>
-            <button class="btn btn-outline" id="resetFilters">Reset</button>
-        </aside>
     <section class="product-content">
         <h2>Products</h2>
             <div class="loader-container" id="loader">
                     <div class="spinner"></div>
                     <p>Loading...</p>
-             </div>
-             <div class="search-bar" style="margin: 20px 0; display: flex; gap: 12px; align-items: center;">
-                <input type="text" id="searchInput" placeholder="Start typing the product name..." style="padding: 10px; width: 320px; border: 1px solid #ccc; border-radius: 6px;">
-                <span id="searchResultCount" style="color: #666; font-size: 14px;"></span>
             </div>
-            <div class="product" id="product-container"> 
-            </div>
-    </section>      
+            <section class="catalog-toolbar" aria-label="Catalog filters">
+                <input type="search" id="searchInput" class="toolbar-control" placeholder="Start typing the product name..." maxlength="50" autocomplete="off">
+                <select id="categorySelect" class="toolbar-control" aria-label="Category">
+                    <option value="all">All categories</option>
+                </select>
+                <select id="sortSelect" class="toolbar-control" aria-label="Sorting">
+                    <option value="default">Default</option>
+                    <option value="price_asc">Price: low to high</option>
+                    <option value="price_desc">Price: high to low</option>
+                    <option value="title_asc">Title: A → Z</option>
+                    <option value="rating_desc">Rating: best first</option>
+                </select>
+                <select id="perPageSelect" class="toolbar-control" aria-label="Products per page">
+                    <option value="4">4 per page</option>
+                    <option value="6" selected>6 per page</option>
+                    <option value="8">8 per page</option>
+                    <option value="12">12 per page</option>
+                </select>
+                    <input type="number" id="minPriceInput" class="toolbar-control" min="0" step="any" placeholder="Min price" aria-label="Min price">
+                    <input type="number" id="maxPriceInput" class="toolbar-control" min="0" step="any" placeholder="Max price" aria-label="Max price">
+                    <button type="button" id="resetFiltersBtn" class="btn btn-secondary">Reset</button>
+                    <button type="button" id="shareLinkBtn" class="btn btn-secondary">🔗 Share</button>
+                </section>
+                    <p id="catalogInfo" class="catalog-info" aria-live="polite"></p>
+                    <div class="product" id="product-container"></div>
+                    <nav id="pagination" class="pagination" aria-label="Catalog pages"></nav>
+            </section>
     </main>
-
-    <aside class="aside">
-        <h2> Categories </h2>
-        <ul>
-            <li> Men's Clothing </li>
-            <li> Women's Clothing </li>
-            <li> Accessories </li>
-            <li> Decor </li>
-            <li> Stationery </li>
-            <li> Children's Clothing </li>
-        </ul>
-    </aside>
 
     <footer id="footer" class="footer">
         <ul class="social-links">
@@ -178,27 +174,49 @@
                 <form id="checkoutOrderForm" novalidate>
                     <div class="form-row" style="margin-bottom: 12px;">
                         <label for="clientName" style="display: block; margin-bottom: 4px;">Your full name:</label>
-                            <input type="text" id="clientName" name="clientName" placeholder="Kovalenko Oleksandr Serhiiovych" required style="width: 100%; padding: 8px; box-sizing: border-box;">
+                            <input type="text" id="clientName" name="client_name" placeholder="Kovalenko Oleksandr Serhiiovych" required style="width: 100%; padding: 8px; box-sizing: border-box;">
                         <span class="input-error" id="nameError" style="color: red; font-size: 13px;"></span>
                     </div>
 
                     <div class="form-row" style="margin-bottom: 12px;">
                         <label for="clientPhone" style="display: block; margin-bottom: 4px;">Phone number (+380...):</label>
-                            <input type="tel" id="clientPhone" name="clientPhone" placeholder="+38 (097) 123-45-67" required style="width: 100%; padding: 8px; box-sizing: border-box;">
+                            <input type="tel" id="clientPhone" name="client_phone" placeholder="+38 (097) 123-45-67" required style="width: 100%; padding: 8px; box-sizing: border-box;">
                         <span class="input-error" id="phoneError" style="color: red; font-size: 13px;"></span>
                     </div>
 
                     <div class="form-row" style="margin-bottom: 12px;">
                         <label for="clientEmail" style="display: block; margin-bottom: 4px;">Email:</label>
-                            <input type="email" id="clientEmail" name="clientEmail" placeholder="olexandr@example.com" required style="width: 100%; padding: 8px; box-sizing: border-box;">
+                            <input type="email" id="clientEmail" name="client_email" placeholder="olexandr@example.com" required style="width: 100%; padding: 8px; box-sizing: border-box;">
                         <span class="input-error" id="emailError" style="color: red; font-size: 13px;"></span>
                     </div>
 
                     <div class="form-row" style="margin-bottom: 16px;">
                         <label for="orderPromo" style="display: block; margin-bottom: 4px;">Promo code (if you have one):</label>
-                            <input type="text" id="orderPromo" name="orderPromo" placeholder="Enter SALE10 for a 10% discount" style="width: 100%; padding: 8px; box-sizing: border-box;">
+                            <input type="text" id="orderPromo" name="promo_code" placeholder="Enter SALE10 for a 10% discount" style="width: 100%; padding: 8px; box-sizing: border-box;">
                     </div>
+                    <!-- Доповнені поля форми оформлення замовлення -->
+                    <label for="deliveryCity">City</label>
+                    <input type="text" id="deliveryCity" name="delivery_city" placeholder="Kyiv" required>
 
+                    <label for="deliveryBranch">Branch number</label>
+                    <input type="number" id="deliveryBranch" name="delivery_branch" min="1" placeholder="12">
+
+                    <label for="paymentType">Payment method</label>
+                        <select id="paymentType" name="payment_type">
+                            <option value="card_online">Pay online</option>
+                            <option value="cash_on_delivery">Pay at delivery</option>
+                            <option value="apple_pay">Apple Pay</option>
+                        </select>
+
+                    <label for="orderComment">Comment for the order</label>
+                        <textarea id="orderComment" name="order_comment" rows="2" placeholder="Optional"></textarea>
+
+                        <!-- Блок відображення сформованого DTO для перевірки -->
+                        <details class="dto-preview-box">
+                            <summary> DTO preview for backend (JSON)</summary>
+                            <pre id="dtoPreviewOutput" class="dto-preview-code">Forming an order DTO...</pre>
+                            <button type="button" id="copyDtoBtn" class="btn btn-secondary">Copy JSON DTO</button>
+                        </details>
                     <button type="submit" id="btnPlaceOrder" style="padding: 10px 20px; background: #28a745; color: white; border: none; border-radius: 6px; cursor: pointer;">
                        Confirm order
                     </button>
@@ -207,7 +225,7 @@
             </div>
         </div>
     </div>
-    <script src="./assets/js/main.js"></script>
-    <script src="./assets/js/app.js"></script>
-</body> 
+        <script src="assets/js/orderService.js"></script>
+        <script src="assets/js/main.js"></script>
+</body>
 </html>
