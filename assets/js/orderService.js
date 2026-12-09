@@ -124,7 +124,7 @@ class OrderProcessingService {
     const safeCart = structuredClone(rawCartItems);
 
     if (!Array.isArray(safeCart) || safeCart.length === 0) {
-      throw new Error('Неможливо оформити порожнє замовлення!');
+      throw new Error('Cannot place an empty order!');
     }
 
     // 2. Деструктуризація полів форми з перейменуванням та значеннями за замовчуванням
@@ -147,7 +147,7 @@ class OrderProcessingService {
     };
 
     if (!cleanCustomer.fullName || cleanCustomer.phone.length < 10) {
-      throw new Error('Перевірте коректність імені та номера телефону!');
+      throw new Error('Please check your name and phone number!');
     }
 
     // 4. Перевірка методу оплати за білим списком
@@ -161,11 +161,11 @@ class OrderProcessingService {
       const parsedPrice = Number.parseFloat(price);
 
       if (Number.isNaN(parsedQty) || parsedQty <= 0) {
-        throw new Error(`Некоректна кількість товару з ID ${id}`);
+        throw new Error(`Invalid quantity for product with ID ${id}`);
       }
 
       if (Number.isNaN(parsedPrice) || parsedPrice < 0) {
-        throw new Error(`Некоректна ціна товару з ID ${id}`);
+        throw new Error(`Invalid price for product with ID ${id}`);
       }
 
       return {
@@ -228,7 +228,7 @@ class OrderProcessingService {
 
     if (!rawJsonResponse || !isSuccess || Object.hasOwn(rawJsonResponse, 'error')) {
       const errorMessage =
-        rawJsonResponse?.error?.message ?? 'Помилка обробки замовлення сервером';
+        rawJsonResponse?.error?.message ?? 'Error processing order on server';
       return {
         success: false,
         status,
@@ -240,7 +240,7 @@ class OrderProcessingService {
       success: true,
       orderId,
       status,
-      confirmationMessage: `Дякуємо! Ваше замовлення #${orderId} успішно сформовано.`
+      confirmationMessage: `Thank you! Your order #${orderId} has been successfully placed.`
     };
   }
 } 

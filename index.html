@@ -4,70 +4,126 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Miscellany</title>
-    <link rel="stylesheet" href="assets/css/normalize.css">
-    <link rel="stylesheet" href="assets/css/style.css">
+
+    <!-- Стилі сторонніх UI-бібліотек через CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.css" crossorigin="anonymous">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css"
+          integrity="sha512-1cK78a1o+ht2JcaW6g8OXYwqpev9+6GqOkz9xmBN9iUUhIndKtxwILGWYOSibOKjLsEdjyjZvYDq/cZwNeak0w=="
+          crossorigin="anonymous"
+          referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js@1.12.0/src/toastify.min.css" crossorigin="anonymous">
+
+    <!-- Власні стилі підключаються після CDN -->
+    <link rel="stylesheet" href="./assets/css/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
-</head>  
+</head>
 <body>
-    
+
     <header class="header">
-        <button id="themeToggleBtn" class="btn btn-theme" aria-label="Toggle theme">
-            <span class="theme-icon">🌙</span>
-            <span class="theme-text">Dark Theme</span>
+        <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Змінити тему">
+            <i data-lucide="moon" class="ui-icon"></i>
+            <span class="theme-text">Dark theme</span>
         </button>
         <button class="menu-toggle" aria-label="Open menu">
             <svg width="24" height="24"
-                xmlns="http://www.w3.org/2000/svg" 
-                fill="none" 
-                viewBox="0 0 24 24" 
-                stroke-width="1.5" 
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="1.5"
                 stroke="currentColor"
                 class="size-6">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
             </svg>
         </button>
         <h1 class="hero-title">Miscellany</h1>
-        <button class="btn-cart" aria-label="Open cart">
-                   <svg width="24" height="24"
-                        xmlns="http://www.w3.org/2000/svg"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke-width="1.5"
-                        stroke="currentColor"
-                        class="size-6">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z" />
-                    </svg>
-                <span class="cart-badge" id="headerCartBadge">0</span>
-            </button>
-        <nav class ="main-nav">
-            <ul class="nav-list"> 
-                <li ><a href="index.html" > Home </a></li>
-                <li><a href="catalog.html"> Catalog </a> </li>
-                <li><a href="news.html"> News </a></li>
-                <li><a href="#contacts"> Contacts </a></li>
+        <button class="btn-cart" id="openCartBtn">
+            <i data-lucide="shopping-cart" class="ui-icon"></i>
+            <span>Cart</span>
+            <span class="cart-counter" id="headerCartBadge">0</span>
+        </button>
+        <nav class="main-nav">
+            <ul class="nav-list">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="catalog.html">Catalog</a></li>
+                <li><a href="news.html">News</a></li>
+                <li><a href="#footer">Contacts</a></li>
                 <li><a href="register.html">Registration</a></li>
             </ul>
         </nav>
         <div class="favorites-zone" id="favoritesZone">
-            <p>Go to your favorites</p>
+            <i data-lucide="heart" class="ui-icon"></i>
+            <p>Drag products here to add to Favorites</p>
         </div>
     </header>
-    
+
     <section class="promo">
-        <div class="promo-content"> 
-            <span class="promo-badge"></span>
+        <div class="promo-content">
+            <span class="promo-badge">NEW</span>
             <h2>Everything you never knew you needed</h2>
             <a href="catalog.html" class="btn">Go to Catalog</a>
         </div>
     </section>
 
+    <section class="promo-section" data-aos="fade-down">
+        <div class="section-header">
+            <h2>Best-sellers and Promotions</h2>
+        </div>
+
+        <div class="swiper promo-swiper" id="promoSwiper">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide promo-card">
+                    <span class="promo-badge">-15%</span>
+                    <h3>Laptops for Learning and Development</h3>
+                    <p>Fast SSDs, up to 12 hours of battery life, and a 24-month warranty.</p>
+                    <button type="button" class="btn promo-buy-btn" data-product-id="1">
+                        <i data-lucide="shopping-cart" class="ui-icon"></i>
+                        <span>Add to Cart</span>
+                    </button>
+                </div>
+                <div class="swiper-slide promo-card">
+                    <span class="promo-badge">HIT</span>
+                    <h3>Wireless ANC Headphones</h3>
+                    <p>Active noise cancellation and up to 40 hours of music without recharging.</p>
+                    <button type="button" class="btn promo-buy-btn" data-product-id="2">
+                        <i data-lucide="shopping-cart" class="ui-icon"></i>
+                        <span>Add to Cart</span>
+                    </button>
+                </div>
+                <div class="swiper-slide promo-card">
+                    <span class="promo-badge">NEW</span>
+                    <h3>Mechanical Keyboards</h3>
+                    <p>Hot-Swap switch replacement and RGB lighting.</p>
+                    <button type="button" class="btn promo-buy-btn" data-product-id="3">
+                        <i data-lucide="shopping-cart" class="ui-icon"></i>
+                        <span>Add to Cart</span>
+                    </button>
+                </div>
+                <div class="swiper-slide promo-card">
+                    <span class="promo-badge">0%</span>
+                    <h3>Installment Payments Without Extra Charges</h3>
+                    <p>Place orders online in just a few clicks at "Miscellany".</p>
+                    <button type="button" class="btn promo-buy-btn" data-product-id="4">
+                        <i data-lucide="shopping-cart" class="ui-icon"></i>
+                        <span>Add to Cart</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Елементи керування Swiper -->
+            <div class="swiper-pagination"></div>
+            <div class="swiper-button-prev" aria-label="Previous slide"></div>
+            <div class="swiper-button-next" aria-label="Next slide"></div>
+        </div>
+    </section>
+
     <main class="page-layout">
-    <section class="product-content">
-        <h2>Products</h2>
+        <section class="product-content">
+            <h2>Products</h2>
             <div class="loader-container" id="loader">
-                    <div class="spinner"></div>
-                    <p>Loading...</p>
+                <div class="spinner"></div>
+                <p>Loading...</p>
             </div>
             <section class="catalog-toolbar" aria-label="Catalog filters">
                 <input type="search" id="searchInput" class="toolbar-control" placeholder="Start typing the product name..." maxlength="50" autocomplete="off">
@@ -87,70 +143,64 @@
                     <option value="8">8 per page</option>
                     <option value="12">12 per page</option>
                 </select>
-                    <input type="number" id="minPriceInput" class="toolbar-control" min="0" step="any" placeholder="Min price" aria-label="Min price">
-                    <input type="number" id="maxPriceInput" class="toolbar-control" min="0" step="any" placeholder="Max price" aria-label="Max price">
-                    <button type="button" id="resetFiltersBtn" class="btn btn-secondary">Reset</button>
-                    <button type="button" id="shareLinkBtn" class="btn btn-secondary">🔗 Share</button>
-                </section>
-                    <p id="catalogInfo" class="catalog-info" aria-live="polite"></p>
-                    <div class="product" id="product-container"></div>
-                    <nav id="pagination" class="pagination" aria-label="Catalog pages"></nav>
+                <input type="number" id="minPriceInput" class="toolbar-control" min="0" step="any" placeholder="Min price" aria-label="Min price">
+                <input type="number" id="maxPriceInput" class="toolbar-control" min="0" step="any" placeholder="Max price" aria-label="Max price">
+                <button type="button" id="resetFiltersBtn" class="btn btn-secondary">
+                    <i data-lucide="trash-2" class="ui-icon"></i>
+                    <span>Reset</span>
+                </button>
+                <button type="button" id="shareLinkBtn" class="btn btn-secondary">
+                    <i data-lucide="link" class="ui-icon"></i>
+                    <span>Share</span>
+                </button>
             </section>
+            <p id="catalogInfo" class="catalog-info" aria-live="polite"></p>
+            <div class="product" id="product-container"></div>
+            <nav id="pagination" class="pagination" aria-label="Catalog pages"></nav>
+        </section>
     </main>
 
     <footer id="footer" class="footer">
         <ul class="social-links">
-            <li> Phone: +380967823945 </li>
-            <li> Email: luhjfj@gmail.com </li>
-            <li> Address: ifols mfjols fj 24</li>
+            <li>Phone: +380967823945</li>
+            <li>Email: luhjfj@gmail.com</li>
+            <li>Address: ifols mfjols fj 24</li>
         </ul>
-        <ul class="social-icons"> 
-            <li>                
-                <a href='#'>
-                     <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="2.5em"
-                    height="2.5em"
-                    viewBox="0 0 20 20">
-                    <title xmlns="">instagram-with-circle</title>
-                    <path fill="currentColor" d="M13 10a3 3 0 1 1-6 0q.001-.257.049-.5H6v3.997c0 .278.225.503.503.503h6.995a.503.503 0 0 0 .502-.503V9.5h-1.049q.048.243.049.5m-3 2a2 2 0 1 0-.001-4.001A2 2 0 0 0 10 12m2.4-4.1h1.199a.3.3 0 0 0 .301-.3V6.401a.3.3 0 0 0-.301-.301H12.4a.3.3 0 0 0-.301.301V7.6c.001.165.136.3.301.3M10 .4A9.6 9.6 0 0 0 .4 10a9.6 9.6 0 0 0 9.6 9.6a9.6 9.6 0 0 0 9.6-9.6A9.6 9.6 0 0 0 10 .4m5 13.489C15 14.5 14.5 15 13.889 15H6.111C5.5 15 5 14.5 5 13.889V6.111C5 5.5 5.5 5 6.111 5h7.778C14.5 5 15 5.5 15 6.111z"/>
+        <ul class="social-icons">
+            <li>
+                <a href="#">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="2.5em" height="2.5em" viewBox="0 0 20 20">
+                        <title>instagram-with-circle</title>
+                        <path fill="currentColor" d="M13 10a3 3 0 1 1-6 0q.001-.257.049-.5H6v3.997c0 .278.225.503.503.503h6.995a.503.503 0 0 0 .502-.503V9.5h-1.049q.048.243.049.5m-3 2a2 2 0 1 0-.001-4.001A2 2 0 0 0 10 12m2.4-4.1h1.199a.3.3 0 0 0 .301-.3V6.401a.3.3 0 0 0-.301-.301H12.4a.3.3 0 0 0-.301.301V7.6c.001.165.136.3.301.3M10 .4A9.6 9.6 0 0 0 .4 10a9.6 9.6 0 0 0 9.6 9.6a9.6 9.6 0 0 0 9.6-9.6A9.6 9.6 0 0 0 10 .4m5 13.489C15 14.5 14.5 15 13.889 15H6.111C5.5 15 5 14.5 5 13.889V6.111C5 5.5 5.5 5 6.111 5h7.778C14.5 5 15 5.5 15 6.111z"/>
                     </svg>
                     Instagram
                 </a>
             </li>
-            <li>         
-                <a href='#'>
-                    <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="2.5em" 
-                    height="2.5em" 
-                    viewBox="0 0 20 20">
-                    <title xmlns="">facebook</title>
-                    <path fill="currentColor" d="M17 1H3c-1.1 0-2 .9-2 2v14c0 1.101.9 2 2 2h7v-7H8V9.525h2v-2.05c0-2.164 1.212-3.684 3.766-3.684l1.803.002v2.605h-1.197c-.994 0-1.372.746-1.372 1.438v1.69h2.568L15 12h-2v7h4c1.1 0 2-.899 2-2V3c0-1.1-.9-2-2-2"/>
+            <li>
+                <a href="#">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="2.5em" height="2.5em" viewBox="0 0 20 20">
+                        <title>facebook</title>
+                        <path fill="currentColor" d="M17 1H3c-1.1 0-2 .9-2 2v14c0 1.101.9 2 2 2h7v-7H8V9.525h2v-2.05c0-2.164 1.212-3.684 3.766-3.684l1.803.002v2.605h-1.197c-.994 0-1.372.746-1.372 1.438v1.69h2.568L15 12h-2v7h4c1.1 0 2-.899 2-2V3c0-1.1-.9-2-2-2"/>
                     </svg>
                     Facebook
                 </a>
             </li>
-            <li>                
-                <a href='#'>
-                    <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="2.5em"
-                    height="2.5em"
-                    viewBox="0 0 20 20">
-                    <title xmlns="">youtube-with-circle</title>
-                    <path fill="currentColor" d="M11.603 9.833L9.357 8.785C9.161 8.694 9 8.796 9 9.013v1.974c0 .217.161.319.357.228l2.245-1.048c.197-.092.197-.242.001-.334M10 .4C4.698.4.4 4.698.4 10s4.298 9.6 9.6 9.6s9.6-4.298 9.6-9.6S15.302.4 10 .4m0 13.5c-4.914 0-5-.443-5-3.9s.086-3.9 5-3.9s5 .443 5 3.9s-.086 3.9-5 3.9"/>
+            <li>
+                <a href="#">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="2.5em" height="2.5em" viewBox="0 0 20 20">
+                        <title>youtube-with-circle</title>
+                        <path fill="currentColor" d="M11.603 9.833L9.357 8.785C9.161 8.694 9 8.796 9 9.013v1.974c0 .217.161.319.357.228l2.245-1.048c.197-.092.197-.242.001-.334M10 .4C4.698.4.4 4.698.4 10s4.298 9.6 9.6 9.6s9.6-4.298 9.6-9.6S15.302.4 10 .4m0 13.5c-4.914 0-5-.443-5-3.9s.086-3.9 5-3.9s5 .443 5 3.9s-.086 3.9-5 3.9"/>
                     </svg>
                     Youtube
                 </a>
             </li>
         </ul>
         <form action="">
-            <label for="email">Your email: </label>
+            <label for="email">Your email:</label>
             <input type="email" name="email" id="email"/>
             <input type="button" class="btn" value="Subscribe"/>
         </form>
-        <p class="footer1"> &copy; 2026 Miscellany </p>
+        <p class="footer1">&copy; 2026 Miscellany</p>
     </footer>
 
     <div class="modal-overlay hidden" id="cartOverlay">
@@ -160,72 +210,84 @@
                 <button class="close-btn" id="closeCartBtn">&times;</button>
             </div>
 
-        
             <div class="cart-items" id="cartItemsContainer">
                 <p>Your cart is empty.</p>
             </div>
 
             <div class="modal-footer">
-               <span class="cart-counter" id="cartCountBadge">0</span>
+                <span class="cart-counter" id="cartCountBadge">0</span>
                 <span id="cartTotalPrice">0.00 $</span>
                 <h3>Total: <span id="cartTotalSum">0</span> $</h3>
                 <section class="checkout-card" style="margin: 30px 0; padding: 20px; border: 1px solid #ddd; border-radius: 8px; max-width: 500px;">
-            <h3>Placing an Order</h3>
-                <form id="checkoutOrderForm" novalidate>
-                    <div class="form-row" style="margin-bottom: 12px;">
-                        <label for="clientName" style="display: block; margin-bottom: 4px;">Your full name:</label>
+                    <h3>Placing an Order</h3>
+                    <form id="checkoutOrderForm" novalidate>
+                        <div class="form-row" style="margin-bottom: 12px;">
+                            <label for="clientName" style="display: block; margin-bottom: 4px;">Your full name:</label>
                             <input type="text" id="clientName" name="client_name" placeholder="Kovalenko Oleksandr Serhiiovych" required style="width: 100%; padding: 8px; box-sizing: border-box;">
-                        <span class="input-error" id="nameError" style="color: red; font-size: 13px;"></span>
-                    </div>
+                            <span class="input-error" id="nameError" style="color: red; font-size: 13px;"></span>
+                        </div>
 
-                    <div class="form-row" style="margin-bottom: 12px;">
-                        <label for="clientPhone" style="display: block; margin-bottom: 4px;">Phone number (+380...):</label>
+                        <div class="form-row" style="margin-bottom: 12px;">
+                            <label for="clientPhone" style="display: block; margin-bottom: 4px;">Phone number (+380...):</label>
                             <input type="tel" id="clientPhone" name="client_phone" placeholder="+38 (097) 123-45-67" required style="width: 100%; padding: 8px; box-sizing: border-box;">
-                        <span class="input-error" id="phoneError" style="color: red; font-size: 13px;"></span>
-                    </div>
+                            <span class="input-error" id="phoneError" style="color: red; font-size: 13px;"></span>
+                        </div>
 
-                    <div class="form-row" style="margin-bottom: 12px;">
-                        <label for="clientEmail" style="display: block; margin-bottom: 4px;">Email:</label>
+                        <div class="form-row" style="margin-bottom: 12px;">
+                            <label for="clientEmail" style="display: block; margin-bottom: 4px;">Email:</label>
                             <input type="email" id="clientEmail" name="client_email" placeholder="olexandr@example.com" required style="width: 100%; padding: 8px; box-sizing: border-box;">
-                        <span class="input-error" id="emailError" style="color: red; font-size: 13px;"></span>
-                    </div>
+                            <span class="input-error" id="emailError" style="color: red; font-size: 13px;"></span>
+                        </div>
 
-                    <div class="form-row" style="margin-bottom: 16px;">
-                        <label for="orderPromo" style="display: block; margin-bottom: 4px;">Promo code (if you have one):</label>
+                        <div class="form-row" style="margin-bottom: 16px;">
+                            <label for="orderPromo" style="display: block; margin-bottom: 4px;">Promo code (if you have one):</label>
                             <input type="text" id="orderPromo" name="promo_code" placeholder="Enter SALE10 for a 10% discount" style="width: 100%; padding: 8px; box-sizing: border-box;">
-                    </div>
-                    <!-- Доповнені поля форми оформлення замовлення -->
-                    <label for="deliveryCity">City</label>
-                    <input type="text" id="deliveryCity" name="delivery_city" placeholder="Kyiv" required>
+                        </div>
 
-                    <label for="deliveryBranch">Branch number</label>
-                    <input type="number" id="deliveryBranch" name="delivery_branch" min="1" placeholder="12">
+                        <label for="deliveryCity">City</label>
+                        <input type="text" id="deliveryCity" name="delivery_city" placeholder="Kyiv" required>
 
-                    <label for="paymentType">Payment method</label>
+                        <label for="deliveryBranch">Branch number</label>
+                        <input type="number" id="deliveryBranch" name="delivery_branch" min="1" placeholder="12">
+
+                        <label for="paymentType">Payment method</label>
                         <select id="paymentType" name="payment_type">
                             <option value="card_online">Pay online</option>
                             <option value="cash_on_delivery">Pay at delivery</option>
                             <option value="apple_pay">Apple Pay</option>
                         </select>
 
-                    <label for="orderComment">Comment for the order</label>
+                        <label for="orderComment">Comment for the order</label>
                         <textarea id="orderComment" name="order_comment" rows="2" placeholder="Optional"></textarea>
 
-                        <!-- Блок відображення сформованого DTO для перевірки -->
                         <details class="dto-preview-box">
-                            <summary> DTO preview for backend (JSON)</summary>
+                            <summary>DTO preview for backend (JSON)</summary>
                             <pre id="dtoPreviewOutput" class="dto-preview-code">Forming an order DTO...</pre>
                             <button type="button" id="copyDtoBtn" class="btn btn-secondary">Copy JSON DTO</button>
                         </details>
-                    <button type="submit" id="btnPlaceOrder" style="padding: 10px 20px; background: #28a745; color: white; border: none; border-radius: 6px; cursor: pointer;">
-                       Confirm order
-                    </button>
-                </form>
-        </section>
+
+                        <button type="submit" id="btnPlaceOrder" style="padding: 10px 20px; background: #28a745; color: white; border: none; border-radius: 6px; cursor: pointer;">
+                            <i data-lucide="check-circle" class="ui-icon"></i>
+                            <span>Confirm order</span>
+                        </button>
+                    </form>
+                </section>
             </div>
         </div>
     </div>
-        <script src="assets/js/orderService.js"></script>
-        <script src="assets/js/main.js"></script>
+
+    <!-- Скрипти сторонніх UI-бібліотек через CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"
+            integrity="sha512-A7AYk1fGKX6S2SsHywmPkrnzTZHrgiVT7GcQkLGDe2ev0aWb8zejytzS8wjo7PGEXKqJOrjQ4oORtnimIRZBtw=="
+            crossorigin="anonymous"
+            referrerpolicy="no-referrer"></script>
+    <script src="https://cdn.jsdelivr.net/npm/toastify-js@1.12.0/src/toastify.min.js" crossorigin="anonymous"></script>
+    <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" crossorigin="anonymous"></script>
+
+    <!-- Локальні скрипти проєкту -->
+    <script src="./assets/js/orderService.js"></script>
+    <script src="./assets/js/uiPlugins.js"></script>
+    <script src="./assets/js/main.js"></script>
 </body>
 </html>
