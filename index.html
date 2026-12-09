@@ -69,28 +69,18 @@
                     <div class="spinner"></div>
                     <p>Loading...</p>
              </div>
-             <section class="catalog-toolbar" aria-label="Catalog filters">
-                <input
-                    type="search"
-                    id="searchInput"
-                    class="toolbar-control"
-                    placeholder="Search by product name..."
-                    maxlength="50"
-                    autocomplete="off"
-                >
-                <select id="categorySelect" class="toolbar-control" aria-label="Категорія">
-                    <option value="all">All categories</option>
-                    <!-- Решта категорій додається динамічно з JavaScript -->
-                </select>
-
-                <select id="sortSelect" class="toolbar-control" aria-label="Сортування">
-                    <option value="default">Default</option>
-                    <option value="price_asc">Price: Low to High</option>
-                    <option value="price_desc">Price: High to Low</option>
-                    <option value="title_asc">Title: A → Z</option>
-                    <option value="rating_desc">Rating: Highest First</option> 
-                </select>
-
+            <section class="catalog-toolbar" aria-label="Catalog filters">
+                    <input type="search" id="searchInput" class="toolbar-control" placeholder="Start typing the product name..." maxlength="50" autocomplete="off">
+                    <select id="categorySelect" class="toolbar-control" aria-label="Category">
+                        <option value="all">All categories</option>
+                    </select>
+                    <select id="sortSelect" class="toolbar-control" aria-label="Sorting">
+                        <option value="default">Default</option>
+                        <option value="price_asc">Price: low to high</option>
+                        <option value="price_desc">Price: high to low</option>
+                        <option value="title_asc">Title: A → Z</option>
+                        <option value="rating_desc">Rating: best first</option>
+                    </select>
                 <select id="perPageSelect" class="toolbar-control" aria-label="Items per page">
                     <option value="4">4</option>
                     <option value="6">6</option>
@@ -103,8 +93,8 @@
                 <label for="maxPriceInput">Max price:</label>
                 <input id="maxPriceInput" class="toolbar-control" type="number" min="0" step="any" inputmode="decimal">
 
-                <button type="button" id="resetFiltersBtn" class="btn btn-secondary">Reset</button>
-                <button type="button" id="shareLinkBtn" class="btn btn-secondary">🔗 Share</button>
+                    <button type="button" id="resetFiltersBtn" class="btn btn-secondary">Reset</button>
+                    <button type="button" id="shareLinkBtn" class="btn btn-secondary">🔗 Share</button>
                 </section>
 
                 <!-- Інформаційний рядок: "Показано 7–12 з 20 товарів" -->
